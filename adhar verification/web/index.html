@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Aadhaar Data Verification System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">✓</div>
+
+            <div>
+                <h1>Aadhaar Data Verification</h1>
+                <p>AWS Cloud-Based OCR System</p>
+            </div>
+        </div>
+
+        <span class="badge">Development Mode</span>
+    </header>
+
+    <main class="container">
+
+        <div class="page-title">
+            <h2>Document Data Matching</h2>
+
+            <p>
+                Upload a sample document, extract its details
+                and compare them with the entered information.
+            </p>
+        </div>
+
+        <div class="notice">
+            AWS OCR Demo Mode: Text extraction is performed using
+            Amazon Rekognition on the approved synthetic sample image
+            stored in Amazon S3. This application does not perform
+            official UIDAI identity authentication.
+        </div>
+
+        <div class="dashboard">
+
+            <section class="card">
+
+                <h2>1. Upload Document</h2>
+
+                <p class="description">
+                    Supported formats: JPG, JPEG and PNG.
+                    Maximum size: 5 MB.
+                </p>
+
+                <div class="upload-area" id="dropArea">
+
+                    <div id="uploadPlaceholder">
+                        <div class="upload-icon">↑</div>
+
+                        <h3>Drag and drop your image</h3>
+
+                        <p>or browse files from your computer</p>
+                    </div>
+
+                    <img id="imagePreview"
+                         alt="Document preview"
+                         hidden>
+
+                    <input type="file"
+                           id="imageInput"
+                           accept="image/jpeg,image/png"
+                           hidden>
+
+                    <button type="button"
+                            id="browseBtn"
+                            class="btn btn-secondary">
+                        Browse Files
+                    </button>
+
+                </div>
+
+                <p id="fileName" class="file-name"></p>
+
+                <button id="extractBtn"
+                        class="btn btn-primary full-width"
+                        disabled>
+                    Extract Document Data
+                </button>
+
+                <p id="processing" class="processing" hidden>
+                    Processing document...
+                </p>
+
+            </section>
+
+            <section class="card">
+
+                <div class="section-heading">
+                    <h2>2. Enter Your Details</h2>
+
+                    <button type="button"
+                            id="sampleBtn"
+                            class="text-button">
+                        Fill Sample
+                    </button>
+                </div>
+
+                <form id="detailsForm">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+
+                        <input type="text"
+                               id="name"
+                               placeholder="Enter full name"
+                               required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+
+                            <input type="date"
+                                   id="dob"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+
+                            <select id="gender" required>
+                                <option value="">
+                                    Select gender
+                                </option>
+                                <option value="MALE">Male</option>
+                                <option value="FEMALE">Female</option>
+                                <option value="TRANSGENDER">
+                                    Transgender
+                                </option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="aadhaarLast4">
+                            Aadhaar Last 4 Digits
+                        </label>
+
+                        <input type="text"
+                               id="aadhaarLast4"
+                               maxlength="4"
+                               inputmode="numeric"
+                               pattern="[0-9]{4}"
+                               placeholder="Enter last four digits"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="address">Address</label>
+
+                        <textarea id="address"
+                                  rows="4"
+                                  placeholder="Enter address"
+                                  required></textarea>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <div id="errorBox"
+             class="error-box"
+             role="alert"
+             hidden></div>
+
+        <section class="card comparison-card">
+
+            <h2>3. Extracted Data and Comparison</h2>
+
+            <p class="description">
+                Compare user-entered details with extracted
+                document information.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Entered Data</th>
+                            <th>Extracted Data</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="comparisonBody"></tbody>
+                </table>
+
+            </div>
+
+            <div class="actions">
+
+                <button id="compareBtn"
+                        class="btn btn-primary"
+                        disabled>
+                    Compare Details
+                </button>
+
+                <button id="resetBtn"
+                        class="btn btn-secondary">
+                    Reset
+                </button>
+
+            </div>
+
+            <div id="resultBox"
+                 class="result-box"
+                 role="status"
+                 hidden>
+
+                <h2 id="resultTitle"></h2>
+
+                <p id="resultMessage"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AWS Aadhaar OCR and Data Matching System</p>
+
+        <p>
+            Amazon S3 · AWS Lambda · Amazon Rekognition ·
+            DynamoDB · API Gateway
+        </p>
+    </footer>
+
+</body>
+</html>
